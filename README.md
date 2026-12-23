@@ -40,32 +40,29 @@ Then open http://localhost:8501 in your browser.
 ## Architecture
 
 ```mermaid
-flowchart LR
-    classDef ingest fill:#1d2a3a,stroke:#58a6ff,stroke-width:2px,color:#e6edf3
-    classDef store fill:#1a1a2e,stroke:#e94560,stroke-width:2px,color:#e6edf3
-    classDef compute fill:#1f2a23,stroke:#3fb950,stroke-width:2px,color:#e6edf3
-    classDef output fill:#2a2520,stroke:#c9a227,stroke-width:2px,color:#e6edf3
+flowchart TD
+    subgraph ingest ["Data Ingestion Layer"]
+        direction LR
+        i1[Spotify API<br/>Audio Features]
+        i2[Streaming Events<br/>1M+ Sessions]
+        i3[User Profiles<br/>Demographics]
+        i4[Playlist Data<br/>Track Lists]
+    end
 
-    A[Ingestion<br/>Spotify API · 1M+ events<br/>profiles · playlists]:::ingest
-    B[(PostgreSQL<br/>users · sessions · tracks · playlists)]:::store
-    C[Feature Engineering<br/>50+ signals · 8 families]:::compute
-    D[Predictive Models<br/>Skip AUC 0.84 · Duration R² 0.79]:::compute
-    E[Cohort & Funnel Analysis<br/>retention · churn · 23% drop-off]:::compute
-    F[A/B Testing<br/>p<0.05 · effect size · CI]:::compute
-    G[Tableau Dashboards]:::output
-    H[Python/R Reports]:::output
+    ingest --> pg["PostgreSQL Database<br/>users · sessions · tracks · playlists"]
 
-    A --> B --> C
-    C --> D & E & F
-    D --> G
-    E --> G
-    F --> H
+    pg --> feat["Feature Engineering Layer (50+ features)<br/>Listening streaks · Genre diversity<br/>Playlist behavior · Temporal patterns<br/>Session features · Audio preferences<br/>Engagement score · Demographics"]
 
-    click B href "sql/schema.sql" "Schema"
-    click C href "src/features" "Feature engineering"
-    click D href "src/models" "Models"
-    click E href "src/analysis" "Analytics"
-    click F href "src/ab_testing" "A/B framework"
+    feat --> models
+
+    subgraph models ["Analytics and ML Layer"]
+        direction LR
+        m1["Predictive Models<br/>Skip Prediction (Log Reg, AUC 0.84)<br/>Session Duration (Lin Reg, R² 0.79)"]
+        m2["Statistical Analysis<br/>Cohort (Retention, Churn)<br/>Funnel (23% drop-off)"]
+        m3["A/B Testing Framework<br/>Experiment design · Random assignment<br/>Statistical testing (p under 0.05)<br/>Effect size and CIs"]
+    end
+
+    models --> viz["Visualization Layer<br/>Tableau dashboards (DAU/MAU, retention, skip rate)<br/>Python/R reports (stats, model performance, A/B results)"]
 ```
 
 ---
