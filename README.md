@@ -39,83 +39,30 @@ Then open http://localhost:8501 in your browser.
 
 ## 🏗️ Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                    MUSIC STREAMING ANALYTICS PLATFORM                        │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│  ┌───────────────────────────────────────────────────────────────────────┐  │
-│  │                         DATA INGESTION LAYER                          │  │
-│  │  ┌───────────┐  ┌───────────┐  ┌───────────┐  ┌───────────┐          │  │
-│  │  │ Spotify   │  │ Streaming │  │   User    │  │ Playlist  │          │  │
-│  │  │   API     │  │  Events   │  │ Profiles  │  │   Data    │          │  │
-│  │  │ (Audio    │  │  (1M+     │  │ (Demo-    │  │ (Track    │          │  │
-│  │  │ Features) │  │ Sessions) │  │ graphics) │  │  Lists)   │          │  │
-│  │  └─────┬─────┘  └─────┬─────┘  └─────┬─────┘  └─────┬─────┘          │  │
-│  │        └──────────────┴──────────────┴──────────────┘                │  │
-│  └───────────────────────────────────┬───────────────────────────────────┘  │
-│                                      ▼                                       │
-│  ┌───────────────────────────────────────────────────────────────────────┐  │
-│  │                         DATA STORAGE LAYER                            │  │
-│  │  ┌─────────────────────────────────────────────────────────────────┐  │  │
-│  │  │                      PostgreSQL Database                        │  │  │
-│  │  │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐        │  │  │
-│  │  │  │  users   │  │ sessions │  │  tracks  │  │playlists │        │  │  │
-│  │  │  │ user_id  │  │session_id│  │ track_id │  │playlist_id│       │  │  │
-│  │  │  │ tier     │  │ user_id  │  │ tempo    │  │ user_id  │        │  │  │
-│  │  │  │ country  │  │ skipped  │  │ energy   │  │ tracks   │        │  │  │
-│  │  │  └──────────┘  └──────────┘  └──────────┘  └──────────┘        │  │  │
-│  │  └─────────────────────────────────────────────────────────────────┘  │  │
-│  └───────────────────────────────────┬───────────────────────────────────┘  │
-│                                      ▼                                       │
-│  ┌───────────────────────────────────────────────────────────────────────┐  │
-│  │                    FEATURE ENGINEERING LAYER (50+ Features)           │  │
-│  │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐     │  │
-│  │  │  Listening  │ │   Genre     │ │  Playlist   │ │  Temporal   │     │  │
-│  │  │   Streaks   │ │  Diversity  │ │  Behavior   │ │  Patterns   │     │  │
-│  │  │ •streak_len │ │ •entropy    │ │ •completion │ │ •time_of_day│     │  │
-│  │  │ •max_streak │ │ •variety    │ │ •skip_rate  │ │ •weekday    │     │  │
-│  │  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘     │  │
-│  │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐     │  │
-│  │  │   Session   │ │   Audio     │ │ Engagement  │ │ Demographic │     │  │
-│  │  │  Features   │ │ Preferences │ │   Score     │ │  Features   │     │  │
-│  │  │ •duration   │ │ •tempo_pref │ │ •recency    │ │ •tier       │     │  │
-│  │  │ •frequency  │ │ •energy_avg │ │ •frequency  │ │ •country    │     │  │
-│  │  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘     │  │
-│  └───────────────────────────────────┬───────────────────────────────────┘  │
-│                                      ▼                                       │
-│  ┌───────────────────────────────────────────────────────────────────────┐  │
-│  │                      ANALYTICS & ML LAYER                             │  │
-│  │  ┌─────────────────────┐      ┌─────────────────────┐                │  │
-│  │  │  PREDICTIVE MODELS  │      │ STATISTICAL ANALYSIS│                │  │
-│  │  │ ┌─────────────────┐ │      │ ┌─────────────────┐ │                │  │
-│  │  │ │ Skip Prediction │ │      │ │ Cohort Analysis │ │                │  │
-│  │  │ │ Logistic Reg.   │ │      │ │ • Retention     │ │                │  │
-│  │  │ │ AUC: 0.84       │ │      │ │ • Churn         │ │                │  │
-│  │  │ └─────────────────┘ │      │ └─────────────────┘ │                │  │
-│  │  │ ┌─────────────────┐ │      │ ┌─────────────────┐ │                │  │
-│  │  │ │Session Duration │ │      │ │ Funnel Analysis │ │                │  │
-│  │  │ │ Linear Reg.     │ │      │ │ • 23% Drop-off  │ │                │  │
-│  │  │ │ R²: 0.79        │ │      │ │ • Conversion    │ │                │  │
-│  │  │ └─────────────────┘ │      │ └─────────────────┘ │                │  │
-│  │  └─────────────────────┘      └─────────────────────┘                │  │
-│  │  ┌───────────────────────────────────────────────────────────────┐   │  │
-│  │  │                   A/B TESTING FRAMEWORK                       │   │  │
-│  │  │  • Experiment Design    • Statistical Testing (p<0.05)        │   │  │
-│  │  │  • Random Assignment    • Effect Size & Confidence Intervals  │   │  │
-│  │  └───────────────────────────────────────────────────────────────┘   │  │
-│  └───────────────────────────────────┬───────────────────────────────────┘  │
-│                                      ▼                                       │
-│  ┌───────────────────────────────────────────────────────────────────────┐  │
-│  │                       VISUALIZATION LAYER                             │  │
-│  │  ┌───────────────────────┐    ┌───────────────────────┐              │  │
-│  │  │   TABLEAU DASHBOARDS  │    │    PYTHON/R REPORTS   │              │  │
-│  │  │  • DAU/MAU Metrics    │    │  • Statistical Reports│              │  │
-│  │  │  • Retention Curves   │    │  • Model Performance  │              │  │
-│  │  │  • Skip Rate Analysis │    │  • A/B Test Results   │              │  │
-│  │  └───────────────────────┘    └───────────────────────┘              │  │
-│  └───────────────────────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph ingest ["Data Ingestion Layer"]
+        direction LR
+        i1[Spotify API<br/>Audio Features]
+        i2[Streaming Events<br/>1M+ Sessions]
+        i3[User Profiles<br/>Demographics]
+        i4[Playlist Data<br/>Track Lists]
+    end
+
+    ingest --> pg["PostgreSQL Database<br/>users · sessions · tracks · playlists"]
+
+    pg --> feat["Feature Engineering Layer (50+ features)<br/>Listening streaks · Genre diversity<br/>Playlist behavior · Temporal patterns<br/>Session features · Audio preferences<br/>Engagement score · Demographics"]
+
+    feat --> models
+
+    subgraph models ["Analytics and ML Layer"]
+        direction LR
+        m1["Predictive Models<br/>Skip Prediction (Log Reg, AUC 0.84)<br/>Session Duration (Lin Reg, R² 0.79)"]
+        m2["Statistical Analysis<br/>Cohort (Retention, Churn)<br/>Funnel (23% drop-off)"]
+        m3["A/B Testing Framework<br/>Experiment design · Random assignment<br/>Statistical testing (p under 0.05)<br/>Effect size and CIs"]
+    end
+
+    models --> viz["Visualization Layer<br/>Tableau dashboards (DAU/MAU, retention, skip rate)<br/>Python/R reports (stats, model performance, A/B results)"]
 ```
 
 ---
