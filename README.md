@@ -1,4 +1,4 @@
-# 🎵 Music Streaming Analytics & Listener Engagement Platform
+# Music Streaming Analytics & Listener Engagement Platform
 
 End-to-end music streaming analytics platform featuring 50+ engineered user engagement features, skip prediction (AUC: 0.84) and session forecasting (R²: 0.79) models, cohort/funnel analysis, and an A/B testing framework with statistical significance testing—built with Python, R, SQL, and Spotify API integration.
 
@@ -8,7 +8,7 @@ End-to-end music streaming analytics platform featuring 50+ engineered user enga
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.29+-red.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-## 🖥️ Live Demo
+## Live Demo
 
 **Run the interactive dashboard locally:**
 
@@ -20,14 +20,14 @@ streamlit run app.py
 Then open http://localhost:8501 in your browser.
 
 ### Demo Features:
-- 🏠 **Overview**: Key metrics, user distribution, genre breakdown
-- 📈 **Engagement**: DAU/MAU trends, hourly/weekly patterns
-- 🔄 **Retention**: Cohort heatmaps, retention curves
-- ⏭️ **Skip Analysis**: Skip rates by genre, hour, energy level, funnel analysis
-- 🧪 **A/B Testing**: Interactive experiment simulation
-- 🤖 **ML Models**: Skip predictor demo with ROC curve
+- **Overview**: Key metrics, user distribution, genre breakdown
+- **Engagement**: DAU/MAU trends, hourly/weekly patterns
+- **Retention**: Cohort heatmaps, retention curves
+- **Skip Analysis**: Skip rates by genre, hour, energy level, funnel analysis
+- **A/B Testing**: Interactive experiment simulation
+- **ML Models**: Skip predictor demo with ROC curve
 
-## 📊 Key Achievements
+## Key Achievements
 
 - **Predictive Modeling**: Logistic regression for skip behavior (AUC: 0.84)
 - **Session Forecasting**: Linear regression for session duration (R²: 0.79)
@@ -37,7 +37,7 @@ Then open http://localhost:8501 in your browser.
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -67,7 +67,7 @@ flowchart TD
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 music-streaming-analytics/
@@ -117,7 +117,7 @@ music-streaming-analytics/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Installation
 
@@ -153,7 +153,7 @@ pytest tests/ -v
 
 ---
 
-## 📊 Features Engineering (50+)
+## Features Engineering (50+)
 
 | Category | Features |
 |----------|----------|
@@ -167,7 +167,7 @@ pytest tests/ -v
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 pytest tests/ -v                    # Run all tests
@@ -176,6 +176,6 @@ pytest tests/ --cov=src            # With coverage
 
 ---
 
-## 📄 License
+## License
 
 MIT License - see [LICENSE](LICENSE) file.
